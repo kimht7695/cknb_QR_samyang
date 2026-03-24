@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid" style="gap: 20px;">
+  <div class="card">
+    <h1>QR 정품/가품 판별 시연 시스템</h1>
+    <p class="muted">QR코드 안에 특정 URL과 난수 파라미터를 저장하고, 최초 1회 스캔은 정품 페이지, 2회차부터는 가품 의심 페이지를 표시하는 데모입니다.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>새 QR 생성</h2>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <form method="post" class="grid">
+        <div>
+          <label>QR 이름</label>
+          <input type="text" name="name" placeholder="예: HiddenTag 시연용">
+        </div>
+        <div>
+          <label>연결할 URL</label>
+          <input type="text" name="target_url" placeholder="예: demo.hiddentag.com/product/1001">
+        </div>
+        <button type="submit">QR 생성</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>시연 포인트</h2>
+      <ul>
+        <li>QR마다 난수 파라미터 자동 발급</li>
+        <li>최초 1회 스캔 = 정품 인증 페이지</li>
+        <li>2회 이상 스캔 = 가품/재사용 의심 페이지</li>
+        <li>스캔 횟수, 접속 이력 확인 가능</li>
+        <li>웹 배포 후 모바일 스캔 시연 가능</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="list">
+    {% for item in items %}
+    <div class="card">
+      <div class="grid grid-2" style="align-items: start;">
+        <div>
+          <span class="tag">{{ item.name }}</span>
+          <h3 style="margin-top: 10px;">스캔 상태</h3>
+          {% if item.scan_count == 0 %}
+            <span class="status green">미스캔 / 최초 스캔 대기</span>
+          {% else %}
+            <span class="status red">{{ item.scan_count }}회 스캔됨</span>
+          {% endif %}
+          <p style="margin-top: 16px;"><strong>대상 URL</strong><br>{{ item.target_url }}</p>
+          <p><strong>난수 파라미터</strong><br><code>r={{ item.random_param }}</code></p>
+          <p><strong>스캔 URL</strong><br><code>{{ item.scan_url }}</code></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="{{ item.scan_url }}" target="_blank">스캔 URL 열기</a>
+            <a class="btn sub" href="{{ url_for('history', token=item.token) }}" target="_blank">이력 보기</a>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <img class="qrimg" src="data:image/png;base64,{{ item.qr_image }}" alt="QR">
+          <p class="muted" style="margin-top:10px;">모바일 카메라로 스캔해 시연할 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="card">
+      <p class="muted">아직 생성된 QR이 없습니다. 위에서 하나 생성해 주세요.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

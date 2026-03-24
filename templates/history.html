@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h1>스캔 이력</h1>
+  <p><strong>QR 이름:</strong> {{ qr['name'] }}<br>
+     <strong>대상 URL:</strong> {{ qr['target_url'] }}</p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>스캔 시각(UTC)</th>
+        <th>IP</th>
+        <th>User-Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in logs %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row['scanned_at'] }}</td>
+        <td>{{ row['ip_address'] }}</td>
+        <td>{{ row['user_agent'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">스캔 이력이 없습니다.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

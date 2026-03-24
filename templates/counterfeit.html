@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <div class="card panel">
+    <div class="status red">가품 / 재사용 의심</div>
+    <div class="big bad">주의가 필요합니다</div>
+    <p class="subtext">이 QR은 이미 사용 이력이 있어 2회 이상 스캔된 코드입니다. 재사용 또는 가품 가능성을 확인해 주세요.</p>
+    <p><strong>연결된 제품 URL</strong><br><a href="{{ qr['target_url'] }}" target="_blank">{{ qr['target_url'] }}</a></p>
+    <p><strong>현재 누적 스캔 횟수</strong><br>{{ scan_count }}회</p>
+  </div>
+</div>
+{% endblock %}

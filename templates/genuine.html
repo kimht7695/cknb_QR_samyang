@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <div class="card panel">
+    <div class="status green">정품 인증 성공</div>
+    <div class="big ok">정품입니다</div>
+    <p class="subtext">이 QR은 최초 확인된 정상 제품으로 판별되었습니다.</p>
+    <p><strong>연결된 제품 URL</strong><br><a href="{{ qr['target_url'] }}" target="_blank">{{ qr['target_url'] }}</a></p>
+    <p><strong>현재 누적 스캔 횟수</strong><br>{{ scan_count }}회</p>
+  </div>
+</div>
+{% endblock %}
